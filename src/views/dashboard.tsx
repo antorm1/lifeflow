@@ -1,10 +1,10 @@
 import { useMemo } from 'react'
+import { Wallet, PiggyBank, TrendingUp, Landmark } from 'lucide-react'
 import Card from '../components/Card'
 import Button from '../components/Button'
 import { useLocalSyncState } from '../hooks/useLocalSyncState'
 import type { Resource, Transaction, Holding } from '../types'
 import { uid, fmt } from '../utils'
-import { Wallet, PiggyBank, TrendingUp, Landmark } from 'lucide-react'
 
 const COLORS: Record<string, string> = {
   Cash: '#10b981',
@@ -53,7 +53,6 @@ export default function Dashboard() {
 
   const income = transactions.filter(t => t.type === 'income').reduce((s, t) => s + t.amount, 0)
   const expenses = transactions.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0)
-  const net = income - expenses
   const savingsRate = income > 0 ? ((income - expenses) / income) * 100 : 0
 
   const chartSeries = useMemo(() => {

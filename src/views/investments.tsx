@@ -92,9 +92,10 @@ export default function Investments() {
         </Card>
 
         <div className="grid gap-4 lg:grid-cols-2">
-          <Card title="Best Holding" icon={<TrendingUp className="h-4 w-4 text-emerald-400" />}>
+          <Card title="Best Holding">
             {best ? (
               <div className="space-y-2">
+                <div className="flex items-center gap-2 text-emerald-400"><TrendingUp className="h-4 w-4" /><span className="text-sm font-medium">Top Performer</span></div>
                 <div className="text-2xl font-semibold text-slate-100">{best.symbol}</div>
                 <div className="text-sm text-slate-300">{best.assetClass}</div>
                 <div className="text-sm text-emerald-300">+{best.gainLossPct.toFixed(1)}% gain</div>
@@ -103,9 +104,10 @@ export default function Investments() {
               <div className="text-sm text-slate-400">No data.</div>
             )}
           </Card>
-          <Card title="Worst Holding" icon={<Flame className="h-4 w-4 text-rose-400" />}>
+          <Card title="Worst Holding">
             {worst ? (
               <div className="space-y-2">
+                <div className="flex items-center gap-2 text-rose-400"><Flame className="h-4 w-4" /><span className="text-sm font-medium">Lowest Performer</span></div>
                 <div className="text-2xl font-semibold text-slate-100">{worst.symbol}</div>
                 <div className="text-sm text-slate-300">{worst.assetClass}</div>
                 <div className="text-sm text-rose-300">{worst.gainLossPct.toFixed(1)}% performance</div>

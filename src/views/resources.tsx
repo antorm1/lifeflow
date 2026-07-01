@@ -65,8 +65,15 @@ export default function Resources() {
   return (
     <div className="grid gap-6 lg:grid-cols-3">
       <div className="lg:col-span-2">
-        {resources.length === 0 && <EmptyState title="No resources yet" description="Add your first asset or account." />}
-        <div className="space-y-3">
+        <div className="flex items-center justify-between">
+          <div>
+            <div className="text-sm text-slate-400">Total resource value</div>
+            <div className="text-2xl font-bold">${resources.reduce((sum, r) => sum + r.value, 0).toLocaleString()}</div>
+          </div>
+          {editingId && <Button onClick={cancel} variant="secondary">Cancel</Button>}
+        </div>
+        {resources.length === 0 && <EmptyState />}
+        <div className="mt-4 space-y-3">
           {resources.map(item => (
             <div key={item.id} className="rounded-2xl border border-slate-900 bg-slate-900/60 px-5 py-4">
               <div className="flex items-start justify-between gap-4">
@@ -76,7 +83,7 @@ export default function Resources() {
                   <div className="mt-2 text-xs text-slate-400">{item.notes}</div>
                 </div>
                 <div className="text-right">
-                  <div className="text-sm font-semibold text-slate-100">{fmt(item.value)}</div>
+                  <div className="text-sm font-semibold text-slate-100">${item.value.toLocaleString()}</div>
                   <div className="mt-2 flex items-center justify-end gap-2">
                     <button onClick={() => startEdit(item)} className="rounded-full p-2 text-slate-400 hover:text-emerald-300"><Pencil className="h-4 w-4" /></button>
                     <button onClick={() => remove(item.id)} className="rounded-full p-2 text-slate-400 hover:text-rose-300"><Trash2 className="h-4 w-4" /></button>
@@ -99,13 +106,8 @@ export default function Resources() {
           ]} />
           <Input label="Notes" value={notes} onChange={e => setNotes(e.target.value)} />
           <Button onClick={submit}>{editingId ? 'Save changes' : 'Add resource'}</Button>
-          {editingId && <Button onClick={cancel} variant="secondary">Cancel</Button>}
         </div>
       </Card>
     </div>
   )
-}
-
-function fmt(n: number) {
-  try { return new Intl.NumberFormat(undefined, { style: 'currency', currency: 'USD', maximumFractionDigits: 2 }).format(n) } catch { return String(n) }
 }

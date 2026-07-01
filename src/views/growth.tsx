@@ -1,22 +1,20 @@
 import { useState } from 'react'
+import { Zap } from 'lucide-react'
 import Card from '../components/Card'
-import Button from '../components/Button'
 import Input from '../components/Input'
-import Select from '../components/Select'
 import { useLocalSyncState, PrettyKey } from '../hooks/useLocalSyncState'
-import type { Holding } from '../types'
-import { Lightbulb } from 'lucide-react'
+import type { RiskProfile } from '../types'
 
-type RiskProfile = 'Conservative' | 'Balanced' | 'Growth'
+type RiskProfileOption = { key: RiskProfile; label: string }
 
-const profiles: { key: RiskProfile; label: string }[] = [
+const profiles: RiskProfileOption[] = [
   { key: 'Conservative', label: 'Conservative' },
   { key: 'Balanced', label: 'Balanced' },
   { key: 'Growth', label: 'Growth' },
 ]
 
 export default function Growth() {
-  const { state: holdings } = useLocalSyncState<Holding>(PrettyKey.Holding, () => [
+  const { state: holdings } = useLocalSyncState<{ id: string; symbol: string; assetClass: string; shares: number; buyPrice: number; currentPrice: number }>(PrettyKey.Holding, () => [
     { id: 'h1', symbol: 'SPY', assetClass: 'Equities', shares: 12, buyPrice: 412, currentPrice: 462 },
     { id: 'h2', symbol: 'AGG', assetClass: 'Fixed Income', shares: 30, buyPrice: 95, currentPrice: 101 },
     { id: 'h3', symbol: 'BTC', assetClass: 'Crypto', shares: 0.18, buyPrice: 50400, currentPrice: 65850 },
@@ -77,10 +75,14 @@ export default function Growth() {
       </div>
       <Card title="Advisor">
         <div className="space-y-3">
-          <Select label="Risk Profile" value={profile} onChange={e => setProfile(e.target.value as RiskProfile)} options={profiles.map(p => ({ value: p.key, label: p.label }))} />
+          <select value={profile} onChange={e => setProfile(e.target.value as RiskProfile)} className="w-full rounded-xl border border-slate-800 bg-slate-900/70 px-3 py-2 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500/50">
+            {profiles.map(p => (
+              <option key={p.key} value={p.key}>{p.label}</option>
+            ))}
+          </select>
           <Input label="Capital" type="number" value={capital} onChange={e => setCapital(e.target.value)} />
           <Input label="Min Investment" type="number" value={minInvestment} onChange={e => setMinInvestment(e.target.value)} />
-          <Button onClick={simulate}>Simulate move</Button>
+          <button onClick={simulate} className="inline-flex items-center justify-center rounded-full bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-500"><Zap className="mr-1 h-4 w-4" /> Simulate Move</button>
           {recommendations.length > 0 && (
             <div className="space-y-2">
               {recommendations.map((rec, idx) => (
@@ -90,7 +92,7 @@ export default function Growth() {
           )}
         </div>
       </Card>
-      <Card className="lg:col-span-2" title="Projected Reallocation" icon={<Lightbulb className="h-4 w-4 text-emerald-400" />}>
+      <Card className="lg:col-span-2" title="Projected Reallocation">
         {recommendations.length === 0 ? (
           <EmptyInline title="No recommendations yet" description="Adjust the advisor inputs and simulate a move." />
         ) : (
