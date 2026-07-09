@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from 'react'
-import { Plus, Bell, MapPin, Clock } from 'lucide-react'
+import { MapPin, Clock } from 'lucide-react'
 
 type LifeflowEvent = { id: string; title: string; date: string; time: string; location: string; reminder: boolean; category: string }
 

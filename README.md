@@ -1,27 +1,37 @@
-# Portfolio Manager
+# 🌊 LifeFlow
 
-Full code for a production-scaffolded frontend portfolio manager.
-React 18 + TypeScript + Vite + Tailwind CSS + lucide-react.
+One calm place for the events, reminders, and personal dates that actually
+matter — without the noise of a full calendar suite. Built for clarity, not
+feature overload. **Your events stay on your device** (localStorage).
 
-## Screens
-- Dashboard with net worth, cash flow, and allocation
-- Resources with add/edit/delete
-- Finances with transaction tracking, summaries, and budget tips
-- Investments with holdings, returns, and best/worst highlights
-- Growth advisor with risk profile selector and simulation
+## Features
 
-## Development
+- **Event list** with upcoming / today / reminders views
+- **Category filters** — social, health, family, learning, community, reminder
+- **Search** across event titles and locations
+- **Reminders** toggle per event
+- **Local persistence** — add, edit, and reload without losing data
+
+## Tech
+
+- React 18 + TypeScript
+- Vite 6
+- Tailwind CSS 3
+- lucide-react icons
+
+## Run locally
 
 ```bash
 npm install
-npm run dev
+npm run dev      # start the dev server
+npm run build    # type-check + production build into dist/
+npm run preview  # preview the production build
 ```
 
-## Build
+## Live demo
 
-```bash
-npm run build
-```
+Deployed with GitHub Pages: https://antorm1.github.io/lifeflow
 
-## Live repo
-https://github.com/antorm1/portfolio-manager
+## License
+
+MIT — see [LICENSE](./LICENSE).
