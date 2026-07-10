@@ -10,7 +10,7 @@ feature overload. **Your events stay on your device** (localStorage).
 - **Category filters** — social, health, family, learning, community, reminder
 - **Search** across event titles and locations
 - **Reminders** toggle per event
-- **Local persistence** — add, edit, and reload without losing data
+- **Local persistence** — add, remove, and reload without losing data
 
 ## Tech
 

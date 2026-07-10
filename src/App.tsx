@@ -122,6 +122,13 @@ export default function App() {
                     {event.reminder && <span className="inline-flex items-center gap-1 text-xs text-amber-600"><Clock className="w-3 h-3" /> Reminder on</span>}
                   </div>
                 </div>
+                <button
+                  onClick={() => setEvents(events.filter((e) => e.id !== event.id))}
+                  aria-label="Remove event"
+                  className="self-start text-slate-400 hover:text-red-600 transition text-lg leading-none px-1"
+                >
+                  ×
+                </button>
               </article>
             ))}
           </div>
